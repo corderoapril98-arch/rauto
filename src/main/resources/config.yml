@@ -1,0 +1,51 @@
+# ---------------- Detection ----------------
+detection:
+  # A totem put back into the offhand within this many ticks after a pop is suspicious.
+  # 20 ticks = 1 second. Humans basically cannot do 2-3 ticks (100-150ms) consistently.
+  max-ticks: 3
+  # How many suspicious re-equips are needed inside the window before we act.
+  # 1 = instant punish (more false positives), 2 = recommended.
+  flags-required: 2
+  # Window (seconds) in which the flags have to happen.
+  window-seconds: 60
+
+# ---------------- Freeze ----------------
+freeze:
+  # Effect applied to the frozen player: BLINDNESS, DARKNESS or NONE
+  effect: BLINDNESS
+  # Auto unfreeze after N minutes (0 = never, staff must /rtotem unfreeze)
+  auto-unfreeze-minutes: 0
+
+# ---------------- Announcements ----------------
+announce:
+  broadcast: true
+
+# ---------------- Discord ----------------
+discord:
+  # The frozen player is told to join this VC for screenshare (SS).
+  vc-name: "VC1"
+  invite: "https://discord.gg/yourinvite"
+  # Optional: post an alert in a staff channel via webhook (leave empty to disable)
+  webhook-url: ""
+
+# ---------------- If the player leaves while frozen ----------------
+on-quit:
+  # Run as console. %player% is replaced with the player's name.
+  commands:
+    - "report %player% Left during screenshare (auto totem)"
+  # Example for a ban instead:
+  #  - "ban %player% Logged out during SS (auto totem)"
+
+# ---------------- Messages (& colors) ----------------
+messages:
+  prefix: "&8[&crTotem&8] "
+  broadcast: "&a%player% &7got &bnice auto totem&7!"
+  staff-alert: "&c%player% &7re-equipped a totem in &e%ticks% &7ticks &8(flags: %flags%) &7- frozen."
+  frozen-title: "&c&lYou are frozen"
+  frozen-subtitle: "&7Join Discord &e%vc% &7for SS"
+  frozen-chat: "&cYou have been frozen for a screenshare. Join Discord &e%vc% &c- %invite%. &4Logging out = auto report."
+  unfrozen: "&aYou have been unfrozen."
+  quit-alert: "&c%player% &7left while frozen - auto reported."
+  no-permission: "&cNo permission."
+  not-found: "&cPlayer not found."
+  reloaded: "&aConfig reloaded."

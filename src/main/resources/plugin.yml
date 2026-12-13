@@ -1,0 +1,17 @@
+name: rTotem
+version: ${project.version}
+main: dev.rtotem.RTotem
+api-version: "1.20"
+description: Detects ultra-fast (auto) totem re-equips, freezes the suspect for a screenshare.
+commands:
+  rtotem:
+    description: rTotem admin command
+    usage: /rtotem <reload|freeze|unfreeze> [player]
+    permission: rtotem.admin
+permissions:
+  rtotem.admin:
+    default: op
+  rtotem.alerts:
+    default: op
+  rtotem.bypass:
+    default: false
